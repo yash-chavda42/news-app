@@ -8,7 +8,7 @@ export class NewsItem extends Component {
   }
   
   render() {
-    let {title, description, imageUrl, newsUrl} = this.props;
+    let {title, description, imageUrl, newsUrl, author, date} = this.props;
     return (
       <div>
         <div className="card" style={{ width: "18rem" }}>
@@ -18,6 +18,8 @@ export class NewsItem extends Component {
             <p className="card-text">
               {description}
             </p>
+            <p className="card-text"><small className="text-muted">By {author?author:"Unknown"} on {new Date(date).toGMTString()}</small></p>
+
             <a href={newsUrl} target='_blank' className="btn btn-sm btn-dark">
               Read More
             </a>
