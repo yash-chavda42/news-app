@@ -3,6 +3,7 @@ import NewsItem from './NewsItem'
 import Spinner from './Spinner'
 import PropTypes from 'prop-types'
 
+
 export class News extends Component {
 
   static defaultProps = {
@@ -33,10 +34,11 @@ export class News extends Component {
   }
 
   fetchNews = async () => {
+    this.props.setProgress(10);
     const { country, category, pageSize } = this.props
     const { page } = this.state
 
-    const url = `https://newsapi.org/v2/top-headlines?country=${country}&category=${category}&apiKey=81e9669b1a7542ea8330b10030387ea8&page=${page}&pageSize=${pageSize}`
+    const url = `https://newsapi.org/v2/top-headlines?country=${country}&category=${category}&apiKey=${this.props.apiKey}&page=${page}&pageSize=${pageSize}`
 
     this.setState({ loading: true })
 
@@ -48,6 +50,7 @@ export class News extends Component {
       totalResults: data.totalResults || 0,
       loading: false
     })
+    this.props.setProgress(100);
   }
 
   componentDidMount() {
